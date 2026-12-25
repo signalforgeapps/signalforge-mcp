@@ -1,0 +1,9 @@
+# Internal research notes — never publish
+.awesome-pr-notes.md
+
+# Local scratch files
+*.tmp
+*.bak
+*.log
+.DS_Store
+scratch/
