@@ -3,7 +3,11 @@
   "name": "com.signalforgeapps/signalforge-mcp",
   "title": "SignalForge Web & API Auditing Tools",
   "description": "5 live web & API auditing tools: llms.txt GEO, WCAG 2.2, email DNS, EU TED tenders & Multi-ATS jobs",
-  "version": "1.0.2",
+  "version": "1.0.3",
+  "repository": {
+    "url": "https://github.com/signalforgeapps/signalforge-mcp",
+    "source": "github"
+  },
   "websiteUrl": "https://signalforgeapps.com/mcp/",
   "remotes": [
     {
