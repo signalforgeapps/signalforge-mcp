@@ -268,6 +268,10 @@ SignalForge is listed as a connector on [Glama](https://glama.ai/mcp/connectors/
 - [Official MCP Registry entry](https://registry.modelcontextprotocol.io/?search=com.signalforgeapps%2Fsignalforge-mcp)
 - Registry manifest: [`server.json`](./server.json)
 
+- [5-Domain Agency Portfolio Checker](https://signalforgeapps.com/tools/portfolio-checker/) — Audit up to 5 domains at once across WCAG 2.2, DMARC/SPF, and llms.txt.
+- [ADA/EAA Risk & Agency Retainer ROI Calculator](https://signalforgeapps.com/tools/ada-eaa-risk-calculator/) — Estimate accessibility risk exposure and agency retainer pricing.
+- [2026 Shopify 300-Store Technical Benchmark](https://signalforgeapps.com/research/shopify-300-store-benchmark-2026/) — Live benchmark of 300 Shopify stores across WCAG 2.2, DMARC, and GEO/llms.txt.
+
 ## Support
 
 Questions, bug reports or feedback: [support@signalforgeapps.com](mailto:support@signalforgeapps.com)
