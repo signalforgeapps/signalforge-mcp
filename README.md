@@ -135,7 +135,7 @@ All five tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `id
 | Tool | Title | Required parameters | What it returns |
 | --- | --- | --- | --- |
 | `llms_txt_audit` | AI Readiness (GEO) Auditor & llms.txt Generator | `urls` | 0–100 GEO score, 16 AI crawler `robots.txt` checks, Schema.org JSON-LD checks, and an optional ready-to-deploy `llms.txt` |
-| `wcag_accessibility_audit` | WCAG 2.2 / ADA Accessibility Auditor | `urls` | 0–100 accessibility score, A+ to F grade, severity counts, WCAG criteria, sample CSS selectors, and fix instructions |
+| `wcag_accessibility_audit` | First-Pass Accessibility Checker | `urls` | 0–100 accessibility score, A+ to F grade, severity counts, WCAG criteria, sample CSS selectors, and fix instructions |
 | `email_deliverability_grade` | Email Deliverability & DNS Auth Grader | `domains` | 0–100 score, letter grade, SPF, DKIM, DMARC, MX, BIMI, MTA-STS and TLS-RPT checks, and remediation steps |
 | `eu_ted_tenders_search` | EU Public Procurement Tenders Search (TED Europa v3) | none | Deduplicated, normalized EU tender notices with buyer, CPV codes, publication date, deadline, estimated value, and official TED/PDF links |
 | `comeet_tech_jobs_search` | Multi-ATS Tech Career Boards Jobs Search | none | Structured open tech jobs from public Greenhouse, Lever, Ashby, SmartRecruiters and Comeet career boards, or curated tech company presets |
@@ -155,9 +155,9 @@ Audit one or more websites or domains for AI search readiness (0-100 GEO score, 
 | `requestTimeoutMs` | integer | no | `12000` | 3000–30000 | Per-request HTTP timeout in milliseconds. |
 | `maxConcurrency` | integer | no | `5` | 1–15 | Number of domains to audit in parallel. |
 
-### `wcag_accessibility_audit` — WCAG 2.2 / ADA Accessibility Auditor
+### `wcag_accessibility_audit` — First-Pass Accessibility Checker
 
-Run a fast first-pass WCAG 2.2 Level A/AA accessibility audit on public URLs without a headless browser. Returns a 0-100 accessibility score, A+ to F grade, severity counts, WCAG criteria, sample CSS selectors, and fix instructions.
+Run a paid automated first-pass accessibility audit covering a subset of WCAG 2.2 criteria on public URLs without a headless browser. This is not a full conformance audit; manual testing is still needed. Returns a 0-100 accessibility score, A+ to F grade, severity counts, WCAG criteria, sample CSS selectors, and fix instructions.
 
 | Parameter | Type | Required | Default | Constraints | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -166,7 +166,7 @@ Run a fast first-pass WCAG 2.2 Level A/AA accessibility audit on public URLs wit
 | `requestTimeoutMs` | integer | no | `12000` | 3000–30000 | Per-URL HTTP timeout in milliseconds. |
 | `maxConcurrency` | integer | no | `8` | 1–20 | Number of URLs to audit in parallel. |
 
-Automated checks are a first pass. Pair them with manual testing and assistive-technology review before making accessibility conformance claims.
+Automated checks are a first pass. Pair them with manual testing and assistive-technology review before making accessibility conformance claims. SignalForge also offers [paid audits and monitoring for agencies](https://signalforgeapps.com/agencies/).
 
 ### `email_deliverability_grade` — Email Deliverability & DNS Auth Grader
 
@@ -245,7 +245,7 @@ curl -sS https://signalforgeapps.com/mcp \
 Example prompts:
 
 - "Audit https://signalforgeapps.com for AI search readiness and check which AI crawlers are allowed."
-- "Run a WCAG 2.2 accessibility audit on https://signalforgeapps.com and summarize the top fixes."
+- "Run a first-pass accessibility audit on https://signalforgeapps.com and summarize the top fixes."
 - "Grade email deliverability and DNS authentication for signalforgeapps.com."
 - "Find 5 recent EU IT software tenders (CPV 72*) in Germany published this month."
 - "Search curated Multi-ATS tech job boards for remote Security Engineer openings."
